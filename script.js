@@ -1,45 +1,44 @@
-// ===== Typing Effect =====
-const titles = [
+// ===== Typewriter Effect =====
+const typewriterTexts = [
     'Data Science Student',
-    'C++ Developer',
-    'Python Programmer',
+    'Python Developer',
+    'C++ Programmer',
     'AI Enthusiast',
-    'Problem Solver'
+    'Problem Solver',
+    'Data Visualizer'
 ];
 
-let titleIndex = 0;
+let textIndex = 0;
 let charIndex = 0;
 let isDeleting = false;
-const dynamicTitle = document.getElementById('dynamicTitle');
+const typewriterEl = document.getElementById('typewriter');
 
-function typeEffect() {
-    const currentTitle = titles[titleIndex];
+function typeWriter() {
+    const currentText = typewriterTexts[textIndex];
     
     if (isDeleting) {
-        dynamicTitle.textContent = currentTitle.substring(0, charIndex - 1);
+        typewriterEl.textContent = currentText.substring(0, charIndex - 1);
         charIndex--;
     } else {
-        dynamicTitle.textContent = currentTitle.substring(0, charIndex + 1);
+        typewriterEl.textContent = currentText.substring(0, charIndex + 1);
         charIndex++;
     }
 
-    let typeSpeed = isDeleting ? 50 : 100;
+    let speed = isDeleting ? 40 : 80;
 
-    if (!isDeleting && charIndex === currentTitle.length) {
-        typeSpeed = 2000;
+    if (!isDeleting && charIndex === currentText.length) {
+        speed = 2000;
         isDeleting = true;
     } else if (isDeleting && charIndex === 0) {
         isDeleting = false;
-        titleIndex = (titleIndex + 1) % titles.length;
-        typeSpeed = 500;
+        textIndex = (textIndex + 1) % typewriterTexts.length;
+        speed = 500;
     }
 
-    setTimeout(typeEffect, typeSpeed);
+    setTimeout(typeWriter, speed);
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-    typeEffect();
-});
+typeWriter();
 
 // ===== Navbar Scroll Effect =====
 const navbar = document.getElementById('navbar');
@@ -74,7 +73,7 @@ document.querySelectorAll('.nav-link').forEach(link => {
     });
 });
 
-// ===== Active Nav Link on Scroll =====
+// ===== Active Navigation Link =====
 const sections = document.querySelectorAll('section[id]');
 
 function updateActiveNav() {
@@ -82,7 +81,7 @@ function updateActiveNav() {
 
     sections.forEach(section => {
         const sectionHeight = section.offsetHeight;
-        const sectionTop = section.offsetTop - 100;
+        const sectionTop = section.offsetTop - 120;
         const sectionId = section.getAttribute('id');
         const navLink = document.querySelector(`.nav-link[href="#${sectionId}"]`);
 
@@ -98,156 +97,25 @@ function updateActiveNav() {
 
 window.addEventListener('scroll', updateActiveNav);
 
-// ===== Counter Animation =====
-function animateCounters() {
-    const counters = document.querySelectorAll('[data-count]');
-    
-    counters.forEach(counter => {
-        const target = parseInt(counter.getAttribute('data-count'));
-        const duration = 2000;
-        const step = target / (duration / 16);
-        let current = 0;
+// ===== Cursor Glow Effect =====
+const cursorGlow = document.getElementById('cursorGlow');
 
-        const updateCounter = () => {
-            current += step;
-            if (current < target) {
-                counter.textContent = Math.floor(current);
-                requestAnimationFrame(updateCounter);
-            } else {
-                counter.textContent = target;
-            }
-        };
-
-        updateCounter();
-    });
-}
-
-// ===== Skill Bar Animation =====
-function animateSkillBars() {
-    const skillBars = document.querySelectorAll('.skill-progress');
-    
-    skillBars.forEach(bar => {
-        const width = bar.getAttribute('data-width');
-        bar.style.width = width + '%';
-    });
-}
-
-// ===== Intersection Observer for Animations =====
-const observerOptions = {
-    threshold: 0.2,
-    rootMargin: '0px 0px -50px 0px'
-};
-
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('active');
-            
-            // Trigger specific animations
-            if (entry.target.id === 'skills') {
-                animateSkillBars();
-            }
-            if (entry.target.id === 'stats' || entry.target.id === 'home') {
-                animateCounters();
-            }
-        }
-    });
-}, observerOptions);
-
-// Observe sections
-document.querySelectorAll('.section, .hero').forEach(section => {
-    section.classList.add('reveal');
-    observer.observe(section);
+document.addEventListener('mousemove', (e) => {
+    cursorGlow.style.left = e.clientX + 'px';
+    cursorGlow.style.top = e.clientY + 'px';
 });
 
-// ===== Donut Chart (Canvas) =====
-function drawDonutChart() {
-    const canvas = document.getElementById('aiChart');
-    if (!canvas) return;
-    
-    const ctx = canvas.getContext('2d');
-    const centerX = canvas.width / 2;
-    const centerY = canvas.height / 2;
-    const radius = 120;
-    const lineWidth = 35;
-
-    const data = [
-        { value: 36, color: '#6366f1' },
-        { value: 34, color: '#8b5cf6' },
-        { value: 26, color: '#a78bfa' },
-        { value: 4, color: '#c4b5fd' }
-    ];
-
-    let startAngle = -Math.PI / 2;
-    const total = data.reduce((sum, item) => sum + item.value, 0);
-
-    // Clear canvas
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    // Animate drawing
-    let animationProgress = 0;
-    const animationDuration = 60; // frames
-
-    function animate() {
-        animationProgress++;
-        const progress = Math.min(animationProgress / animationDuration, 1);
-        const easeProgress = 1 - Math.pow(1 - progress, 3); // ease out cubic
-
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        startAngle = -Math.PI / 2;
-
-        data.forEach((item, index) => {
-            const sliceAngle = (item.value / total) * 2 * Math.PI * easeProgress;
-            
-            ctx.beginPath();
-            ctx.arc(centerX, centerY, radius, startAngle, startAngle + sliceAngle);
-            ctx.strokeStyle = item.color;
-            ctx.lineWidth = lineWidth;
-            ctx.lineCap = 'round';
-            ctx.stroke();
-
-            startAngle += sliceAngle;
-
-            // Add gap between segments
-            if (index < data.length - 1) {
-                startAngle += 0.04;
-            }
-        });
-
-        if (progress < 1) {
-            requestAnimationFrame(animate);
-        }
-    }
-
-    animate();
-}
-
-// Draw chart when stats section is visible
-const statsObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            drawDonutChart();
-            statsObserver.unobserve(entry.target);
-        }
-    });
-}, { threshold: 0.3 });
-
-const statsSection = document.getElementById('stats');
-if (statsSection) {
-    statsObserver.observe(statsSection);
-}
-
 // ===== Particle Background =====
-const particleCanvas = document.getElementById('particles');
-const pCtx = particleCanvas.getContext('2d');
+const canvas = document.getElementById('particleCanvas');
+const ctx = canvas.getContext('2d');
 
-function resizeParticleCanvas() {
-    particleCanvas.width = window.innerWidth;
-    particleCanvas.height = window.innerHeight;
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
 }
 
-resizeParticleCanvas();
-window.addEventListener('resize', resizeParticleCanvas);
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
 
 class Particle {
     constructor() {
@@ -255,8 +123,8 @@ class Particle {
     }
 
     reset() {
-        this.x = Math.random() * particleCanvas.width;
-        this.y = Math.random() * particleCanvas.height;
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
         this.size = Math.random() * 2 + 0.5;
         this.speedX = (Math.random() - 0.5) * 0.5;
         this.speedY = (Math.random() - 0.5) * 0.5;
@@ -267,20 +135,20 @@ class Particle {
         this.x += this.speedX;
         this.y += this.speedY;
 
-        if (this.x < 0 || this.x > particleCanvas.width) this.speedX *= -1;
-        if (this.y < 0 || this.y > particleCanvas.height) this.speedY *= -1;
+        if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
     }
 
     draw() {
-        pCtx.beginPath();
-        pCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        pCtx.fillStyle = `rgba(99, 102, 241, ${this.opacity})`;
-        pCtx.fill();
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(99, 102, 241, ${this.opacity})`;
+        ctx.fill();
     }
 }
 
 const particles = [];
-const particleCount = 80;
+const particleCount = Math.min(80, Math.floor(window.innerWidth / 20));
 
 for (let i = 0; i < particleCount; i++) {
     particles.push(new Particle());
@@ -295,30 +163,108 @@ function connectParticles() {
 
             if (distance < 150) {
                 const opacity = (1 - distance / 150) * 0.15;
-                pCtx.beginPath();
-                pCtx.strokeStyle = `rgba(99, 102, 241, ${opacity})`;
-                pCtx.lineWidth = 0.5;
-                pCtx.moveTo(particles[i].x, particles[i].y);
-                pCtx.lineTo(particles[j].x, particles[j].y);
-                pCtx.stroke();
+                ctx.beginPath();
+                ctx.strokeStyle = `rgba(99, 102, 241, ${opacity})`;
+                ctx.lineWidth = 0.5;
+                ctx.moveTo(particles[i].x, particles[i].y);
+                ctx.lineTo(particles[j].x, particles[j].y);
+                ctx.stroke();
             }
         }
     }
 }
 
 function animateParticles() {
-    pCtx.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
-
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    
     particles.forEach(particle => {
         particle.update();
         particle.draw();
     });
-
+    
     connectParticles();
     requestAnimationFrame(animateParticles);
 }
 
 animateParticles();
+
+// ===== Intersection Observer for Animations =====
+const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            
+            // Animate skill bars
+            if (entry.target.classList.contains('skill-item') || 
+                entry.target.classList.contains('activity-item')) {
+                const progressBar = entry.target.querySelector('.skill-progress, .activity-progress');
+                if (progressBar) {
+                    const width = progressBar.getAttribute('data-width');
+                    setTimeout(() => {
+                        progressBar.style.width = width + '%';
+                    }, 200);
+                }
+            }
+            
+            // Animate counters
+            if (entry.target.classList.contains('counter-animate')) {
+                animateCounters(entry.target);
+            }
+        }
+    });
+}, observerOptions);
+
+// Observe elements
+document.querySelectorAll('.about-card, .skill-category, .project-card, .timeline-item, .stat-card, .contact-card, .ai-usage, .activity-bars').forEach(el => {
+    el.classList.add('fade-in');
+    observer.observe(el);
+});
+
+document.querySelectorAll('.skill-item, .activity-item').forEach(el => {
+    el.classList.add('fade-in');
+    observer.observe(el);
+});
+
+// ===== Counter Animation =====
+function animateCounter(element, target, duration = 2000) {
+    let start = 0;
+    const increment = target / (duration / 16);
+    
+    function updateCounter() {
+        start += increment;
+        if (start < target) {
+            element.textContent = Math.floor(start);
+            requestAnimationFrame(updateCounter);
+        } else {
+            element.textContent = target;
+        }
+    }
+    
+    updateCounter();
+}
+
+// Observe counter elements
+const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            const countElements = entry.target.querySelectorAll('[data-count]');
+            countElements.forEach(el => {
+                const target = parseInt(el.getAttribute('data-count'));
+                animateCounter(el, target);
+            });
+            counterObserver.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('.hero-stats-mini, .stats-grid').forEach(el => {
+    counterObserver.observe(el);
+});
 
 // ===== Contact Form =====
 const contactForm = document.getElementById('contactForm');
@@ -326,11 +272,11 @@ const contactForm = document.getElementById('contactForm');
 contactForm.addEventListener('submit', (e) => {
     e.preventDefault();
     
-    const btn = contactForm.querySelector('button');
+    const btn = contactForm.querySelector('button[type="submit"]');
     const originalText = btn.innerHTML;
     
     btn.innerHTML = '<i class="fas fa-check"></i> Message Sent!';
-    btn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+    btn.style.background = 'linear-gradient(135deg, #22c55e, #16a34a)';
     
     setTimeout(() => {
         btn.innerHTML = originalText;
@@ -339,7 +285,7 @@ contactForm.addEventListener('submit', (e) => {
     }, 3000);
 });
 
-// ===== Smooth Scroll for all anchor links =====
+// ===== Smooth Scroll for Anchor Links =====
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function(e) {
         e.preventDefault();
@@ -358,7 +304,7 @@ window.addEventListener('load', () => {
     document.body.style.opacity = '0';
     document.body.style.transition = 'opacity 0.5s ease';
     
-    requestAnimationFrame(() => {
+    setTimeout(() => {
         document.body.style.opacity = '1';
-    });
+    }, 100);
 });

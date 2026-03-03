@@ -4,24 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ahsan Khan | Data Science Student & Developer</title>
+    <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- Cursor Glow Effect -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+
     <!-- Particle Background -->
-    <canvas id="particles"></canvas>
+    <canvas id="particleCanvas"></canvas>
 
     <!-- Navigation -->
     <nav class="navbar" id="navbar">
         <div class="nav-container">
-            <a href="#home" class="nav-logo">
+            <a href="#hero" class="nav-logo">
                 <span class="logo-bracket">&lt;</span>AK<span class="logo-bracket">/&gt;</span>
             </a>
             <ul class="nav-links" id="navLinks">
-                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#hero" class="nav-link active">Home</a></li>
                 <li><a href="#about" class="nav-link">About</a></li>
                 <li><a href="#skills" class="nav-link">Skills</a></li>
                 <li><a href="#projects" class="nav-link">Projects</a></li>
@@ -38,26 +41,25 @@
     </nav>
 
     <!-- Hero Section -->
-    <section class="hero" id="home">
+    <section class="hero" id="hero">
         <div class="hero-content">
             <div class="hero-text">
-                <p class="hero-greeting">
+                <div class="hero-greeting">
                     <span class="greeting-line"></span>
-                    <span class="typing-text">Hello, I'm</span>
-                </p>
+                    <span class="greeting-text">Assalam-o-Alaikum, I'm</span>
+                </div>
                 <h1 class="hero-name">
                     <span class="name-first">Ahsan</span>
                     <span class="name-last">Khan</span>
                 </h1>
-                <div class="hero-title-wrapper">
-                    <span class="hero-title-static">I'm a </span>
-                    <span class="hero-title-dynamic" id="dynamicTitle"></span>
-                    <span class="cursor">|</span>
+                <div class="hero-typewriter">
+                    <span class="typewriter-prefix">I'm a </span>
+                    <span class="typewriter-text" id="typewriter"></span>
+                    <span class="typewriter-cursor">|</span>
                 </div>
                 <p class="hero-description">
-                    Data Science student at City University, passionate about building intelligent solutions 
-                    with C++, Python, and AI technologies. Currently exploring the intersection of 
-                    software engineering and machine learning.
+                    Data Science student at City University, Pakistan. Passionate about building intelligent systems, 
+                    exploring AI/ML, and crafting clean code in Python & C++.
                 </p>
                 <div class="hero-buttons">
                     <a href="#projects" class="btn btn-primary">
@@ -75,35 +77,38 @@
                     <div class="mini-stat-divider"></div>
                     <div class="mini-stat">
                         <span class="mini-stat-number" data-count="5">0</span>
-                        <span class="mini-stat-label">AI Models Used</span>
+                        <span class="mini-stat-label">Languages</span>
                     </div>
                     <div class="mini-stat-divider"></div>
                     <div class="mini-stat">
-                        <span class="mini-stat-number" data-count="3">0</span>
-                        <span class="mini-stat-label">Languages</span>
+                        <span class="mini-stat-number" data-count="10">0</span>
+                        <span class="mini-stat-label">Projects</span>
                     </div>
                 </div>
             </div>
             <div class="hero-visual">
-                <div class="avatar-container">
-                    <div class="avatar-ring"></div>
-                    <div class="avatar-ring avatar-ring-2"></div>
-                    <div class="avatar-inner">
-                        <div class="avatar-icon">
-                            <i class="fas fa-user-graduate"></i>
+                <div class="code-window">
+                    <div class="code-header">
+                        <div class="code-dots">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
                         </div>
+                        <span class="code-title">ahsan_khan.py</span>
                     </div>
-                    <div class="floating-badge badge-1">
-                        <i class="fab fa-python"></i>
-                    </div>
-                    <div class="floating-badge badge-2">
-                        <i class="fas fa-database"></i>
-                    </div>
-                    <div class="floating-badge badge-3">
-                        <i class="fas fa-brain"></i>
-                    </div>
-                    <div class="floating-badge badge-4">
-                        <i class="fas fa-code"></i>
+                    <div class="code-body">
+                        <pre><code><span class="code-keyword">class</span> <span class="code-class">AhsanKhan</span>:
+    <span class="code-keyword">def</span> <span class="code-func">__init__</span>(<span class="code-param">self</span>):
+        <span class="code-param">self</span>.name = <span class="code-string">"Ahsan Khan"</span>
+        <span class="code-param">self</span>.role = <span class="code-string">"Data Scientist"</span>
+        <span class="code-param">self</span>.university = <span class="code-string">"City University"</span>
+        <span class="code-param">self</span>.languages = [
+            <span class="code-string">"Python"</span>, <span class="code-string">"C++"</span>,
+            <span class="code-string">"SQL"</span>, <span class="code-string">"Urdu"</span>
+        ]
+
+    <span class="code-keyword">def</span> <span class="code-func">get_passion</span>(<span class="code-param">self</span>):
+        <span class="code-keyword">return</span> <span class="code-string">"Building AI Solutions"</span></code></pre>
                     </div>
                 </div>
             </div>
@@ -117,195 +122,190 @@
     </section>
 
     <!-- About Section -->
-    <section class="section" id="about">
+    <section class="section about" id="about">
         <div class="container">
-            <h2 class="section-title">
-                <span class="title-number">01.</span> About Me
-            </h2>
+            <div class="section-header">
+                <span class="section-tag">&lt;about&gt;</span>
+                <h2 class="section-title">About Me</h2>
+                <p class="section-subtitle">Get to know who I am and what drives me</p>
+            </div>
             <div class="about-grid">
-                <div class="about-text">
-                    <p class="about-intro">
+                <div class="about-card about-intro">
+                    <div class="about-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h3>Who I Am</h3>
+                    <p>
                         I'm <strong>Ahsan Khan</strong>, a dedicated Data Science student at 
-                        <strong>City University, Pakistan</strong>. My journey in tech spans over 
-                        <strong>134 weeks</strong> of continuous learning and building.
+                        <strong>City University, Pakistan</strong>. With over <strong>134 weeks</strong> of active 
+                        coding experience, I'm passionate about leveraging data and AI to solve real-world problems.
                     </p>
-                    <p>
-                        I specialize in programming with <strong>C++</strong> and <strong>Python</strong>, 
-                        with a strong focus on data visualization, algorithm design, and AI-powered applications. 
-                        My current work involves creating a <strong>Tech Interview Simulator with AI Feedback</strong> 
-                        in C++ as part of my Professional Practices coursework.
-                    </p>
-                    <p>
-                        I'm passionate about leveraging cutting-edge AI models for development and learning. 
-                        I actively work with multiple AI platforms to enhance my productivity and explore 
-                        new possibilities in software engineering and data science.
-                    </p>
-                    <div class="about-details">
-                        <div class="detail-item">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <span>Pakistan</span>
-                        </div>
-                        <div class="detail-item">
-                            <i class="fas fa-university"></i>
-                            <span>City University</span>
-                        </div>
-                        <div class="detail-item">
-                            <i class="fas fa-graduation-cap"></i>
-                            <span>Data Science</span>
-                        </div>
-                        <div class="detail-item">
-                            <i class="fas fa-laptop-code"></i>
-                            <span>Desktop Developer</span>
-                        </div>
-                        <div class="detail-item">
-                            <i class="fas fa-language"></i>
-                            <span>Urdu / English</span>
-                        </div>
-                        <div class="detail-item">
-                            <i class="fas fa-calendar-alt"></i>
-                            <span>134 Weeks Active</span>
-                        </div>
-                    </div>
                 </div>
-                <div class="about-card">
-                    <div class="terminal-window">
-                        <div class="terminal-header">
-                            <div class="terminal-dots">
-                                <span class="dot red"></span>
-                                <span class="dot yellow"></span>
-                                <span class="dot green"></span>
-                            </div>
-                            <span class="terminal-title">ahsan@portfolio:~</span>
-                        </div>
-                        <div class="terminal-body">
-                            <div class="terminal-line">
-                                <span class="prompt">$</span>
-                                <span class="command">whoami</span>
-                            </div>
-                            <div class="terminal-output">Ahsan Khan</div>
-                            <div class="terminal-line">
-                                <span class="prompt">$</span>
-                                <span class="command">cat education.txt</span>
-                            </div>
-                            <div class="terminal-output">BSc Data Science @ City University</div>
-                            <div class="terminal-line">
-                                <span class="prompt">$</span>
-                                <span class="command">ls skills/</span>
-                            </div>
-                            <div class="terminal-output">C++ Python SQL DataViz AI</div>
-                            <div class="terminal-line">
-                                <span class="prompt">$</span>
-                                <span class="command">echo $CURRENT_PROJECT</span>
-                            </div>
-                            <div class="terminal-output">Tech Interview Simulator (C++)</div>
-                            <div class="terminal-line">
-                                <span class="prompt">$</span>
-                                <span class="command">uptime</span>
-                            </div>
-                            <div class="terminal-output">134 weeks of coding journey</div>
-                            <div class="terminal-line">
-                                <span class="prompt">$</span>
-                                <span class="cursor-blink">_</span>
-                            </div>
-                        </div>
+                <div class="about-card about-focus">
+                    <div class="about-icon">
+                        <i class="fas fa-brain"></i>
                     </div>
+                    <h3>What I Do</h3>
+                    <p>
+                        I specialize in <strong>data visualization</strong>, <strong>AI/ML development</strong>, 
+                        and <strong>software engineering</strong>. Currently working on a 
+                        <strong>Tech Interview Simulator with AI Feedback</strong> in C++ as part of my 
+                        Professional Practices coursework.
+                    </p>
+                </div>
+                <div class="about-card about-tools">
+                    <div class="about-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>My Toolkit</h3>
+                    <p>
+                        From <strong>Python</strong> for data science and visualization to <strong>C++</strong> 
+                        for systems programming, I work with modern tools like <strong>Google Colab</strong>, 
+                        <strong>Jupyter Notebooks</strong>, and cutting-edge <strong>AI models</strong>.
+                    </p>
+                </div>
+                <div class="about-card about-location">
+                    <div class="about-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Where I'm From</h3>
+                    <p>
+                        Based in <strong>Pakistan</strong>, I bring a unique perspective to tech. 
+                        I'm fluent in <strong>Urdu</strong> and <strong>English</strong>, and I love 
+                        connecting with the global developer community.
+                    </p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Skills Section -->
-    <section class="section section-alt" id="skills">
+    <section class="section skills" id="skills">
         <div class="container">
-            <h2 class="section-title">
-                <span class="title-number">02.</span> Skills & Technologies
-            </h2>
+            <div class="section-header">
+                <span class="section-tag">&lt;skills&gt;</span>
+                <h2 class="section-title">Technical Skills</h2>
+                <p class="section-subtitle">Technologies and tools I work with</p>
+            </div>
             <div class="skills-grid">
-                <div class="skill-card" data-aos="fade-up">
-                    <div class="skill-icon">
-                        <i class="fas fa-code"></i>
+                <div class="skill-category">
+                    <h3 class="skill-category-title">
+                        <i class="fas fa-code"></i> Programming Languages
+                    </h3>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">Python</span>
+                                <span class="skill-percent">90%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="90"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">C++</span>
+                                <span class="skill-percent">85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="85"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">SQL</span>
+                                <span class="skill-percent">75%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="75"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">HTML/CSS/JS</span>
+                                <span class="skill-percent">70%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="70"></div>
+                            </div>
+                        </div>
                     </div>
-                    <h3>C++</h3>
-                    <p>OOP, Data Structures, Algorithms, System Programming</p>
-                    <div class="skill-bar">
-                        <div class="skill-progress" data-width="85"></div>
-                    </div>
-                    <span class="skill-level">Advanced</span>
                 </div>
-                <div class="skill-card" data-aos="fade-up" data-aos-delay="100">
-                    <div class="skill-icon">
-                        <i class="fab fa-python"></i>
+                <div class="skill-category">
+                    <h3 class="skill-category-title">
+                        <i class="fas fa-database"></i> Data Science & AI
+                    </h3>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">Data Visualization</span>
+                                <span class="skill-percent">88%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="88"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">Machine Learning</span>
+                                <span class="skill-percent">75%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="75"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">AI Prompt Engineering</span>
+                                <span class="skill-percent">92%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="92"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">Statistical Analysis</span>
+                                <span class="skill-percent">78%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="78"></div>
+                            </div>
+                        </div>
                     </div>
-                    <h3>Python</h3>
-                    <p>Data Visualization, Analytics, Scripting, Automation</p>
-                    <div class="skill-bar">
-                        <div class="skill-progress" data-width="80"></div>
-                    </div>
-                    <span class="skill-level">Advanced</span>
                 </div>
-                <div class="skill-card" data-aos="fade-up" data-aos-delay="200">
-                    <div class="skill-icon">
-                        <i class="fas fa-database"></i>
+                <div class="skill-category">
+                    <h3 class="skill-category-title">
+                        <i class="fas fa-laptop-code"></i> Tools & Platforms
+                    </h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag"><i class="fab fa-python"></i> Jupyter Notebook</span>
+                        <span class="skill-tag"><i class="fab fa-google"></i> Google Colab</span>
+                        <span class="skill-tag"><i class="fab fa-github"></i> GitHub</span>
+                        <span class="skill-tag"><i class="fas fa-terminal"></i> VS Code</span>
+                        <span class="skill-tag"><i class="fas fa-chart-bar"></i> Matplotlib</span>
+                        <span class="skill-tag"><i class="fas fa-chart-pie"></i> Pandas</span>
+                        <span class="skill-tag"><i class="fas fa-robot"></i> GPT Models</span>
+                        <span class="skill-tag"><i class="fas fa-database"></i> MySQL</span>
                     </div>
-                    <h3>SQL</h3>
-                    <p>Database Design, Queries, Data Management</p>
-                    <div class="skill-bar">
-                        <div class="skill-progress" data-width="70"></div>
-                    </div>
-                    <span class="skill-level">Intermediate</span>
-                </div>
-                <div class="skill-card" data-aos="fade-up" data-aos-delay="300">
-                    <div class="skill-icon">
-                        <i class="fas fa-chart-bar"></i>
-                    </div>
-                    <h3>Data Visualization</h3>
-                    <p>Charts, Graphs, Matplotlib, Data Storytelling</p>
-                    <div class="skill-bar">
-                        <div class="skill-progress" data-width="75"></div>
-                    </div>
-                    <span class="skill-level">Intermediate</span>
-                </div>
-                <div class="skill-card" data-aos="fade-up" data-aos-delay="400">
-                    <div class="skill-icon">
-                        <i class="fas fa-brain"></i>
-                    </div>
-                    <h3>AI & ML</h3>
-                    <p>AI Model Integration, Prompt Engineering, AI Tools</p>
-                    <div class="skill-bar">
-                        <div class="skill-progress" data-width="65"></div>
-                    </div>
-                    <span class="skill-level">Intermediate</span>
-                </div>
-                <div class="skill-card" data-aos="fade-up" data-aos-delay="500">
-                    <div class="skill-icon">
-                        <i class="fab fa-google"></i>
-                    </div>
-                    <h3>Google Colab</h3>
-                    <p>Jupyter Notebooks, Cloud Computing, Collaboration</p>
-                    <div class="skill-bar">
-                        <div class="skill-progress" data-width="72"></div>
-                    </div>
-                    <span class="skill-level">Intermediate</span>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Projects Section -->
-    <section class="section" id="projects">
+    <section class="section projects" id="projects">
         <div class="container">
-            <h2 class="section-title">
-                <span class="title-number">03.</span> Featured Projects
-            </h2>
+            <div class="section-header">
+                <span class="section-tag">&lt;projects&gt;</span>
+                <h2 class="section-title">Featured Projects</h2>
+                <p class="section-subtitle">Some of my recent work and assignments</p>
+            </div>
             <div class="projects-grid">
                 <div class="project-card featured">
-                    <div class="project-header">
-                        <div class="project-icon">
-                            <i class="fas fa-robot"></i>
-                        </div>
-                        <div class="project-links">
-                            <span class="project-tag">Current</span>
-                        </div>
+                    <div class="project-badge">Featured</div>
+                    <div class="project-icon">
+                        <i class="fas fa-robot"></i>
                     </div>
                     <h3 class="project-title">Tech Interview Simulator</h3>
                     <p class="project-description">
@@ -315,108 +315,104 @@
                     </p>
                     <div class="project-tech">
                         <span>C++</span>
-                        <span>AI Integration</span>
+                        <span>AI</span>
                         <span>OOP</span>
                         <span>DSA</span>
                     </div>
                     <div class="project-status">
-                        <div class="status-bar">
-                            <div class="status-progress" style="width: 60%"></div>
-                        </div>
-                        <span>In Progress - Professional Practices Assignment</span>
+                        <span class="status-dot active"></span> Currently In Development
                     </div>
                 </div>
-
                 <div class="project-card">
-                    <div class="project-header">
-                        <div class="project-icon">
-                            <i class="fas fa-chart-pie"></i>
-                        </div>
+                    <div class="project-icon">
+                        <i class="fas fa-chart-line"></i>
                     </div>
                     <h3 class="project-title">Data Visualization Dashboard</h3>
                     <p class="project-description">
-                        Python-based data visualization project using Google Colab for creating 
-                        interactive charts, percentage calculations, and data analysis reports.
+                        Python-based data visualization project using Matplotlib and Pandas for 
+                        creating interactive charts and percentage calculations on Google Colab.
                     </p>
                     <div class="project-tech">
                         <span>Python</span>
-                        <span>Google Colab</span>
                         <span>Matplotlib</span>
-                        <span>Data Analysis</span>
+                        <span>Pandas</span>
+                        <span>Colab</span>
+                    </div>
+                    <div class="project-status">
+                        <span class="status-dot completed"></span> Completed
                     </div>
                 </div>
-
                 <div class="project-card">
-                    <div class="project-header">
-                        <div class="project-icon">
-                            <i class="fas fa-hospital"></i>
-                        </div>
+                    <div class="project-icon">
+                        <i class="fas fa-hospital"></i>
                     </div>
                     <h3 class="project-title">Hospital Management System</h3>
                     <p class="project-description">
-                        SQL-based hospital database management system for handling patient records, 
-                        appointments, and medical data with efficient query operations.
+                        A comprehensive hospital database management system built with SQL, 
+                        featuring patient records, appointment scheduling, and data queries.
                     </p>
                     <div class="project-tech">
                         <span>SQL</span>
-                        <span>Database Design</span>
-                        <span>CRUD Operations</span>
+                        <span>Database</span>
+                        <span>CRUD</span>
+                    </div>
+                    <div class="project-status">
+                        <span class="status-dot completed"></span> Completed
                     </div>
                 </div>
-
                 <div class="project-card">
-                    <div class="project-header">
-                        <div class="project-icon">
-                            <i class="fas fa-layer-group"></i>
-                        </div>
+                    <div class="project-icon">
+                        <i class="fas fa-graduation-cap"></i>
                     </div>
-                    <h3 class="project-title">OOP Major Project</h3>
+                    <h3 class="project-title">OOP Major Assignment</h3>
                     <p class="project-description">
                         Comprehensive Object-Oriented Programming project in C++ demonstrating 
-                        advanced concepts like inheritance, polymorphism, encapsulation, and 
-                        design patterns.
+                        advanced concepts like inheritance, polymorphism, and design patterns.
                     </p>
                     <div class="project-tech">
                         <span>C++</span>
                         <span>OOP</span>
                         <span>Design Patterns</span>
                     </div>
+                    <div class="project-status">
+                        <span class="status-dot completed"></span> Completed
+                    </div>
                 </div>
-
                 <div class="project-card">
-                    <div class="project-header">
-                        <div class="project-icon">
-                            <i class="fas fa-project-diagram"></i>
-                        </div>
+                    <div class="project-icon">
+                        <i class="fas fa-layer-group"></i>
                     </div>
                     <h3 class="project-title">DSA Implementations</h3>
                     <p class="project-description">
-                        Collection of Data Structure and Algorithm implementations including 
-                        DFS, stacks, vectors, and graph algorithms in C++.
+                        Collection of Data Structures & Algorithms implementations including 
+                        stacks, DFS traversal, vectors, and various problem-solving solutions.
                     </p>
                     <div class="project-tech">
                         <span>C++</span>
-                        <span>DFS</span>
                         <span>Stacks</span>
-                        <span>Graphs</span>
+                        <span>DFS</span>
+                        <span>Vectors</span>
+                    </div>
+                    <div class="project-status">
+                        <span class="status-dot completed"></span> Completed
                     </div>
                 </div>
-
                 <div class="project-card">
-                    <div class="project-header">
-                        <div class="project-icon">
-                            <i class="fas fa-laptop-code"></i>
-                        </div>
+                    <div class="project-icon">
+                        <i class="fas fa-globe"></i>
                     </div>
-                    <h3 class="project-title">Attendance Management System</h3>
+                    <h3 class="project-title">Portfolio Website</h3>
                     <p class="project-description">
-                        C++ based attendance tracking system using OOP principles for 
-                        managing student attendance records efficiently.
+                        This very website! A modern, responsive portfolio built with vanilla 
+                        HTML, CSS, and JavaScript featuring animations and interactive elements.
                     </p>
                     <div class="project-tech">
-                        <span>C++</span>
-                        <span>OOP</span>
-                        <span>File I/O</span>
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                    </div>
+                    <div class="project-status">
+                        <span class="status-dot active"></span> Live
                     </div>
                 </div>
             </div>
@@ -424,64 +420,47 @@
     </section>
 
     <!-- Education Section -->
-    <section class="section section-alt" id="education">
+    <section class="section education" id="education">
         <div class="container">
-            <h2 class="section-title">
-                <span class="title-number">04.</span> Education
-            </h2>
+            <div class="section-header">
+                <span class="section-tag">&lt;education&gt;</span>
+                <h2 class="section-title">Education</h2>
+                <p class="section-subtitle">My academic journey</p>
+            </div>
             <div class="timeline">
                 <div class="timeline-item">
-                    <div class="timeline-marker">
-                        <i class="fas fa-graduation-cap"></i>
-                    </div>
+                    <div class="timeline-dot"></div>
                     <div class="timeline-content">
                         <div class="timeline-badge">Current</div>
-                        <h3>BSc Data Science</h3>
+                        <h3>Bachelor of Science in Data Science</h3>
                         <h4><i class="fas fa-university"></i> City University, Pakistan</h4>
                         <p>
-                            Pursuing a degree in Data Science with focus on programming, 
-                            data analysis, machine learning, and professional practices. 
-                            Active in coursework involving C++, Python, SQL, and AI technologies.
+                            Pursuing a comprehensive degree in Data Science with focus on machine learning, 
+                            data analytics, statistical modeling, and software development. Currently working 
+                            on Professional Practices coursework involving AI-powered applications.
                         </p>
                         <div class="timeline-tags">
                             <span>Data Science</span>
-                            <span>Programming</span>
-                            <span>AI/ML</span>
+                            <span>Machine Learning</span>
+                            <span>OOP</span>
+                            <span>DSA</span>
                             <span>Professional Practices</span>
                         </div>
                     </div>
                 </div>
                 <div class="timeline-item">
-                    <div class="timeline-marker">
-                        <i class="fas fa-book"></i>
-                    </div>
+                    <div class="timeline-dot"></div>
                     <div class="timeline-content">
-                        <h3>Key Coursework</h3>
-                        <div class="coursework-grid">
-                            <div class="course-item">
-                                <i class="fas fa-check-circle"></i>
-                                Object-Oriented Programming
-                            </div>
-                            <div class="course-item">
-                                <i class="fas fa-check-circle"></i>
-                                Data Structures & Algorithms
-                            </div>
-                            <div class="course-item">
-                                <i class="fas fa-check-circle"></i>
-                                Database Management Systems
-                            </div>
-                            <div class="course-item">
-                                <i class="fas fa-spinner fa-spin"></i>
-                                Professional Practices
-                            </div>
-                            <div class="course-item">
-                                <i class="fas fa-check-circle"></i>
-                                Data Visualization
-                            </div>
-                            <div class="course-item">
-                                <i class="fas fa-check-circle"></i>
-                                Python Programming
-                            </div>
+                        <h3>Intermediate (Pre-Engineering / ICS)</h3>
+                        <h4><i class="fas fa-school"></i> Pakistan</h4>
+                        <p>
+                            Completed intermediate education with a focus on mathematics, physics, 
+                            and computer science, building a strong foundation for data science studies.
+                        </p>
+                        <div class="timeline-tags">
+                            <span>Mathematics</span>
+                            <span>Computer Science</span>
+                            <span>Physics</span>
                         </div>
                     </div>
                 </div>
@@ -490,85 +469,115 @@
     </section>
 
     <!-- AI Usage Stats Section -->
-    <section class="section" id="stats">
+    <section class="section stats" id="stats">
         <div class="container">
-            <h2 class="section-title">
-                <span class="title-number">05.</span> AI & Development Stats
-            </h2>
+            <div class="section-header">
+                <span class="section-tag">&lt;stats&gt;</span>
+                <h2 class="section-title">AI & Tech Stats</h2>
+                <p class="section-subtitle">My interaction with cutting-edge AI models</p>
+            </div>
             <div class="stats-grid">
-                <div class="stats-chart-container">
-                    <h3><i class="fas fa-robot"></i> AI Model Usage Distribution</h3>
-                    <div class="donut-chart-wrapper">
-                        <canvas id="aiChart" width="300" height="300"></canvas>
-                        <div class="chart-center">
-                            <span class="chart-total">100%</span>
-                            <span class="chart-label">Total Usage</span>
-                        </div>
+                <div class="stat-card main-stat">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-alt"></i>
                     </div>
-                    <div class="chart-legend">
+                    <div class="stat-number" data-count="134">0</div>
+                    <div class="stat-label">Weeks of Active Development</div>
+                    <div class="stat-sublabel">Since account creation</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="stat-number">5+</div>
+                    <div class="stat-label">AI Models Used</div>
+                    <div class="stat-sublabel">GPT-4o, GPT-5, GPT-5.1, GPT-5.2</div>
+                </div>
+            </div>
+            <div class="ai-usage">
+                <h3 class="ai-usage-title">
+                    <i class="fas fa-chart-pie"></i> AI Model Usage Distribution
+                </h3>
+                <div class="ai-chart-container">
+                    <div class="donut-chart">
+                        <svg viewBox="0 0 200 200" class="donut-svg">
+                            <circle class="donut-segment" cx="100" cy="100" r="80" 
+                                stroke="#6366f1" stroke-dasharray="180.96 321.6" stroke-dashoffset="0"
+                                data-percent="36" />
+                            <circle class="donut-segment" cx="100" cy="100" r="80" 
+                                stroke="#8b5cf6" stroke-dasharray="170.88 321.6" stroke-dashoffset="-180.96"
+                                data-percent="34" />
+                            <circle class="donut-segment" cx="100" cy="100" r="80" 
+                                stroke="#a78bfa" stroke-dasharray="130.56 321.6" stroke-dashoffset="-351.84"
+                                data-percent="26" />
+                            <circle class="donut-segment" cx="100" cy="100" r="80" 
+                                stroke="#c4b5fd" stroke-dasharray="20.1 321.6" stroke-dashoffset="-482.4"
+                                data-percent="4" />
+                        </svg>
+                    </div>
+                    <div class="ai-legend">
                         <div class="legend-item">
-                            <span class="legend-color" style="background: #6366f1"></span>
+                            <span class="legend-color" style="background: #6366f1;"></span>
                             <span class="legend-label">GPT-5.2</span>
                             <span class="legend-value">36%</span>
                         </div>
                         <div class="legend-item">
-                            <span class="legend-color" style="background: #8b5cf6"></span>
+                            <span class="legend-color" style="background: #8b5cf6;"></span>
                             <span class="legend-label">GPT-4o</span>
                             <span class="legend-value">34%</span>
                         </div>
                         <div class="legend-item">
-                            <span class="legend-color" style="background: #a78bfa"></span>
+                            <span class="legend-color" style="background: #a78bfa;"></span>
                             <span class="legend-label">GPT-5</span>
                             <span class="legend-value">26%</span>
                         </div>
                         <div class="legend-item">
-                            <span class="legend-color" style="background: #c4b5fd"></span>
+                            <span class="legend-color" style="background: #c4b5fd;"></span>
                             <span class="legend-label">GPT-5.1</span>
                             <span class="legend-value">4%</span>
                         </div>
                     </div>
                 </div>
-                <div class="stats-cards">
-                    <div class="stat-card">
-                        <div class="stat-icon"><i class="fas fa-clock"></i></div>
-                        <div class="stat-info">
-                            <span class="stat-number" data-count="134">0</span>
-                            <span class="stat-label">Weeks of Coding</span>
+            </div>
+            <div class="activity-bars">
+                <h3 class="ai-usage-title">
+                    <i class="fas fa-chart-bar"></i> Technical Activity Breakdown
+                </h3>
+                <div class="activity-grid">
+                    <div class="activity-item">
+                        <div class="activity-info">
+                            <span class="activity-name"><i class="fab fa-python"></i> Python Development</span>
+                            <span class="activity-level">Advanced</span>
+                        </div>
+                        <div class="activity-bar">
+                            <div class="activity-progress" data-width="90" style="background: linear-gradient(90deg, #6366f1, #8b5cf6);"></div>
                         </div>
                     </div>
-                    <div class="stat-card">
-                        <div class="stat-icon"><i class="fas fa-code-branch"></i></div>
-                        <div class="stat-info">
-                            <span class="stat-number" data-count="50">0</span>
-                            <span class="stat-label">Projects Built</span>
+                    <div class="activity-item">
+                        <div class="activity-info">
+                            <span class="activity-name"><i class="fas fa-code"></i> C++ Programming</span>
+                            <span class="activity-level">Advanced</span>
+                        </div>
+                        <div class="activity-bar">
+                            <div class="activity-progress" data-width="85" style="background: linear-gradient(90deg, #8b5cf6, #a78bfa);"></div>
                         </div>
                     </div>
-                    <div class="stat-card">
-                        <div class="stat-icon"><i class="fas fa-terminal"></i></div>
-                        <div class="stat-info">
-                            <span class="stat-number" data-count="3">0</span>
-                            <span class="stat-label">Programming Languages</span>
+                    <div class="activity-item">
+                        <div class="activity-info">
+                            <span class="activity-name"><i class="fas fa-chart-line"></i> Data Visualization</span>
+                            <span class="activity-level">Intermediate</span>
+                        </div>
+                        <div class="activity-bar">
+                            <div class="activity-progress" data-width="80" style="background: linear-gradient(90deg, #a78bfa, #c4b5fd);"></div>
                         </div>
                     </div>
-                    <div class="stat-card">
-                        <div class="stat-icon"><i class="fas fa-microchip"></i></div>
-                        <div class="stat-info">
-                            <span class="stat-number" data-count="4">0</span>
-                            <span class="stat-label">AI Models Used</span>
+                    <div class="activity-item">
+                        <div class="activity-info">
+                            <span class="activity-name"><i class="fas fa-robot"></i> AI/ML Exploration</span>
+                            <span class="activity-level">Intermediate</span>
                         </div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-icon"><i class="fas fa-desktop"></i></div>
-                        <div class="stat-info">
-                            <span class="stat-label-only">Primary Platform</span>
-                            <span class="stat-text">Desktop / Chrome</span>
-                        </div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-icon"><i class="fas fa-layer-group"></i></div>
-                        <div class="stat-info">
-                            <span class="stat-label-only">Current Plan</span>
-                            <span class="stat-text">Free Tier</span>
+                        <div class="activity-bar">
+                            <div class="activity-progress" data-width="75" style="background: linear-gradient(90deg, #6366f1, #a78bfa);"></div>
                         </div>
                     </div>
                 </div>
@@ -577,40 +586,49 @@
     </section>
 
     <!-- Contact Section -->
-    <section class="section section-alt" id="contact">
+    <section class="section contact" id="contact">
         <div class="container">
-            <h2 class="section-title">
-                <span class="title-number">06.</span> Get In Touch
-            </h2>
-            <div class="contact-content">
-                <div class="contact-text">
-                    <h3>Let's Connect!</h3>
-                    <p>
-                        I'm always open to discussing new projects, creative ideas, or opportunities 
-                        to be part of something amazing. Whether you have a question or just want to 
-                        say hi, feel free to reach out!
-                    </p>
-                    <div class="contact-info-cards">
-                        <div class="contact-info-card">
+            <div class="section-header">
+                <span class="section-tag">&lt;contact&gt;</span>
+                <h2 class="section-title">Get In Touch</h2>
+                <p class="section-subtitle">Let's connect and build something amazing together</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <div class="contact-icon">
                             <i class="fas fa-map-marker-alt"></i>
-                            <div>
-                                <h4>Location</h4>
-                                <p>Pakistan</p>
-                            </div>
                         </div>
-                        <div class="contact-info-card">
+                        <div class="contact-detail">
+                            <h4>Location</h4>
+                            <p>Pakistan</p>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">
                             <i class="fas fa-university"></i>
-                            <div>
-                                <h4>University</h4>
-                                <p>City University</p>
-                            </div>
                         </div>
-                        <div class="contact-info-card">
+                        <div class="contact-detail">
+                            <h4>University</h4>
+                            <p>City University</p>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">
                             <i class="fas fa-language"></i>
-                            <div>
-                                <h4>Languages</h4>
-                                <p>Urdu, English</p>
-                            </div>
+                        </div>
+                        <div class="contact-detail">
+                            <h4>Languages</h4>
+                            <p>Urdu (Native) • English</p>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <div class="contact-detail">
+                            <h4>Platform</h4>
+                            <p>Desktop • Chrome • Windows</p>
                         </div>
                     </div>
                 </div>
@@ -619,17 +637,17 @@
                         <div class="form-group">
                             <input type="text" id="name" placeholder=" " required>
                             <label for="name">Your Name</label>
-                            <i class="fas fa-user"></i>
+                            <span class="form-line"></span>
                         </div>
                         <div class="form-group">
                             <input type="email" id="email" placeholder=" " required>
                             <label for="email">Your Email</label>
-                            <i class="fas fa-envelope"></i>
+                            <span class="form-line"></span>
                         </div>
                         <div class="form-group">
-                            <textarea id="message" rows="5" placeholder=" " required></textarea>
+                            <textarea id="message" rows="4" placeholder=" " required></textarea>
                             <label for="message">Your Message</label>
-                            <i class="fas fa-comment-dots"></i>
+                            <span class="form-line"></span>
                         </div>
                         <button type="submit" class="btn btn-primary btn-full">
                             <i class="fas fa-paper-plane"></i> Send Message
@@ -648,17 +666,25 @@
                     <span class="logo-bracket">&lt;</span>Ahsan Khan<span class="logo-bracket">/&gt;</span>
                 </div>
                 <p class="footer-text">
-                    Data Science Student | C++ & Python Developer | AI Enthusiast
+                    Data Science Student | Developer | AI Enthusiast
                 </p>
                 <div class="footer-social">
-                    <a href="#" class="social-link" title="GitHub"><i class="fab fa-github"></i></a>
-                    <a href="#" class="social-link" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="#" class="social-link" title="Twitter"><i class="fab fa-twitter"></i></a>
-                    <a href="#" class="social-link" title="Email"><i class="fas fa-envelope"></i></a>
+                    <a href="#" class="social-link" aria-label="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="#" class="social-link" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="#" class="social-link" aria-label="Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="social-link" aria-label="Email">
+                        <i class="fas fa-envelope"></i>
+                    </a>
                 </div>
                 <div class="footer-divider"></div>
                 <p class="footer-copyright">
-                    &copy; 2026 Ahsan Khan. All rights reserved. Built with <i class="fas fa-heart" style="color: #ef4444;"></i>
+                    &copy; 2026 Ahsan Khan. All rights reserved. Built with ❤️ from Pakistan.
                 </p>
             </div>
         </div>
